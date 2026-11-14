@@ -1,0 +1,19 @@
+#cloud-config
+hostname: web01
+manage_etc_hosts: true
+users:
+  - default
+  - name: etudiant
+    shell: /bin/bash
+    groups: [sudo]
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    lock_passwd: true
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINPlowg5ZsG1NCmr3c3jg2rJnKw9v52bEuVtnpZbe24r bd2c-tp2
+
+ssh_pwauth: false
+package_update: true
+
+packages:
+
+  - nginx

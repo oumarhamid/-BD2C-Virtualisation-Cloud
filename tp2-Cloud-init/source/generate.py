@@ -14,6 +14,7 @@ env = Environment(
 )
 
 template = env.get_template('user-data.j2')
+network_template = env.get_template('network-config.j2')
 
 key = (
     Path.home()
@@ -41,6 +42,10 @@ for vm in inventory['vms']:
     (target / 'meta-data').write_text(
         f"instance-id: iid-{vm['name']}\n"
         f"local-hostname: {vm['hostname']}\n"
+    )
+
+    (target / 'network-config').write_text(
+        network_template.render(**vm)
     )
 
     print(target)

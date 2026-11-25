@@ -1,10 +1,21 @@
+# Python
 .venv/
 __pycache__/
 *.pyc
+
+# Images et supports virtuels
 *.qcow2
 *.img
 *.iso
+*.vmdk
+
+# Cles SSH privees
 *.pem
 *.key
 id_ed25519
 id_rsa
+bd2c_tp2
+
+# Fichiers temporaires
+*.bak
+*.tmp

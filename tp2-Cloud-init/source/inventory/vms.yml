@@ -2,14 +2,17 @@ vms:
   - name: bd2c-web
     hostname: web01
     username: etudiant
+    interface: enp1s0
     profile: web
 
   - name: bd2c-db
     hostname: db01
     username: etudiant
+    interface: enp1s0
     profile: db
 
   - name: bd2c-admin
     hostname: admin01
     username: etudiant
+    interface: enp1s0
     profile: admin

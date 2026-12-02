@@ -195,3 +195,269 @@ L'option -b active l'élévation de privilèges (become).
 Les commandes ciblant all dans l'énoncé ont été exécutées
 successivement sur web01, db01 et s301 en raison des
 contraintes de mémoire du contrôleur.
+
+## Exercice 4 — Premier playbook
+
+### Objectif
+
+Enchaîner plusieurs tâches Ansible dans un playbook YAML
+afin d'automatiser la configuration commune des serveurs.
+
+### Manipulation guidée
+
+Le fichier playbooks/common.yml cible toutes les machines
+de l'inventaire avec hosts: all et become: true.
+
+Les tâches initiales permettent de :
+
+- Installer les paquets git, curl et vim.
+- Créer le répertoire /opt/fsaccloud avec le mode 0755.
+- Créer ou maintenir l'utilisateur etudiant.
+
+Commandes utilisées :
+
+    ansible-playbook playbooks/common.yml --syntax-check
+    ansible-playbook playbooks/common.yml --check --diff --limit web01
+    ansible-playbook playbooks/common.yml --limit web01
+
+La vérification syntaxique, la simulation et l'exécution
+réelle initiale ont réussi sur web01.
+
+Résultat de la simulation et de l'exécution initiale :
+
+    ok=4 changed=0 unreachable=0 failed=0
+
+### Travail en autonomie
+
+Le playbook a été complété avec trois tâches :
+
+- Création du groupe bd2c.
+- Ajout de l'utilisateur etudiant au groupe bd2c.
+- Création du fichier /opt/fsaccloud/info.txt.
+
+Le paramètre append: true permet de conserver les autres
+groupes de l'utilisateur, notamment sudo.
+
+Le fichier info.txt contient FSACCloud et possède
+les permissions 0644.
+
+### Exécution et idempotence
+
+Le playbook complet a été exécuté successivement sur les
+trois cibles en raison des ressources mémoire disponibles.
+
+| Cible | OK | Changed initial | Changed suivant | Failed | Unreachable |
+|-------|---:|----------------:|----------------:|-------:|------------:|
+| web01 | 7 | 3 | 0 | 0 | 0 |
+| db01 | 7 | 3 | 0 | 0 | 0 |
+| s301 | 7 | 3 | 0 | 0 | 0 |
+
+Commandes de vérification utilisées :
+
+    ansible-playbook playbooks/common.yml --limit web01
+    ansible-playbook playbooks/common.yml --limit db01
+    ansible-playbook playbooks/common.yml --limit s301
+
+Chaque exécution a été répétée pour vérifier l'idempotence.
+
+Les vérifications avec getent, id, cat et ls ont confirmé
+sur les trois cibles :
+
+- Groupe bd2c présent avec le GID 1003.
+- Utilisateur etudiant membre des groupes bd2c et sudo.
+- Fichier info.txt contenant FSACCloud.
+- Propriétaire root:root et permissions 0644.
+
+### Questions de compréhension
+
+**Quelle est la différence entre play et task ?**
+
+Un play définit les machines cibles et les tâches à
+exécuter. Une task représente une opération réalisée
+à l'aide d'un module Ansible.
+
+Un playbook YAML contient un ou plusieurs plays.
+
+**Que signifie become ?**
+
+Become permet l'élévation des privilèges sur les machines
+distantes, généralement avec sudo.
+
+### Etats d'exécution
+
+- ok : tâche réussie sans modification.
+- changed : tâche réussie signalant une modification.
+- failed : échec de la tâche.
+- skipped : tâche ignorée.
+- unreachable : machine cible inaccessible.
+
+Dans le PLAY RECAP, ok inclut les tâches réussies
+ayant également retourné changed.
+
+Le module command peut signaler changed même pour
+une commande de consultation.
+
+### Limites du mode check
+
+Le mode check est une simulation partielle.
+Tous les modules ne prennent pas entièrement en charge
+ce mode. Une simulation réussie ne garantit donc pas
+le succès de l'exécution réelle.
+
+Le mode diff affiche les différences lorsque le module
+le permet.
+
+### Conclusion
+
+Le playbook common.yml permet de reproduire une
+configuration commune sur les trois serveurs.
+
+L'idempotence est démontrée sur chaque cible avec
+changed=0, failed=0 et unreachable=0.
+
+### Livrable
+
+- playbooks/common.yml
+- Captures de validation E04-01 à E04-07.
+
+
+## Exercice 5 — Variables et facts
+
+### Objectif
+
+Paramétrer les configurations Ansible afin de faciliter
+leur maintenance et leur réutilisation.
+
+### Manipulation guidée
+
+Collecte des informations relatives à la distribution :
+
+    ansible all -m setup -a "filter=ansible_distribution*"
+
+Les commandes ont été exécutées successivement sur les
+trois cibles en raison des contraintes de mémoire.
+
+Les trois machines utilisent Ubuntu 24.04 (noble).
+
+Les variables communes sont définies dans
+inventory/group_vars/all/main.yml :
+
+- project_name : FSACCloud
+- project_directory : /opt/fsaccloud
+- common_packages : git, curl, vim
+
+Le playbook playbooks/facts.yml utilise la variable
+project_name et le fact ansible_facts.distribution.
+
+### Travail en autonomie
+
+Une variable spécifique server_role: web a été ajoutée
+dans inventory/host_vars/web01.yml.
+
+Une tâche debug conditionnelle affiche cette variable
+uniquement sur web01.
+
+### Vérification et résultats
+
+| Cible | Projet | Distribution | server_role | OK | Changed | Failed | Unreachable | Skipped |
+|-------|--------|--------------|-------------|---:|--------:|-------:|------------:|--------:|
+| db01 | FSACCloud | Ubuntu | Non applicable | 2 | 0 | 0 | 0 | 1 |
+| s301 | FSACCloud | Ubuntu | Non applicable | 2 | 0 | 0 | 0 | 1 |
+| web01 | FSACCloud | Ubuntu | web | 3 | 0 | 0 | 0 | 0 |
+
+Les trois cibles affichent FSACCloud : Ubuntu.
+
+La variable spécifique à web01 est correctement chargée.
+La tâche correspondante est ignorée sur les autres cibles.
+
+### Questions de compréhension
+
+**Quelle est la différence entre une variable et un fact ?**
+
+Une variable est une donnée définie pour paramétrer une
+configuration. Un fact est une information collectée
+par Ansible sur une machine cible, comme sa distribution,
+sa mémoire ou son adresse IP.
+
+**Pourquoi externaliser les variables ?**
+
+L'externalisation facilite la maintenance, évite les
+répétitions et permet de réutiliser les playbooks sans
+modifier directement leurs tâches.
+
+### Livrables
+
+- playbooks/facts.yml
+- inventory/group_vars/all/main.yml
+- inventory/host_vars/web01.yml
+- Captures de validation E05-01 à E05-03.
+
+
+## Exercice 6 — Conditions et boucles
+
+### Objectif
+
+Adapter les tâches au système d'exploitation et
+automatiser les opérations répétitives.
+
+### Manipulation guidée
+
+Le playbook multiplatform.yml utilise les facts
+et les conditions when pour adapter les tâches :
+
+- APT pour les distributions de la famille Debian.
+- DNF pour les distributions de la famille RedHat.
+- Création du répertoire défini par project_directory.
+- Création des utilisateurs à l'aide de loop.
+
+La liste des utilisateurs est externalisée dans
+inventory/group_vars/all/users.yml.
+
+### Travail en autonomie
+
+Le playbook loops.yml utilise des boucles pour :
+
+- Installer les paquets git, curl et vim.
+- Créer les groupes bd2c et developers.
+- Créer les utilisateurs dev01, dev02 et admin01.
+
+### Vérification et résultats
+
+| Cible | Playbook | OK | Changed | Skipped | Failed | Unreachable |
+|-------|----------|---:|--------:|--------:|-------:|------------:|
+| web01 | multiplatform | 5 | 2 | 1 | 0 | 0 |
+| db01 | multiplatform | 5 | 2 | 1 | 0 | 0 |
+| s301 | multiplatform | 5 | 2 | 1 | 0 | 0 |
+| web01 | loops | 4 | 1 | 0 | 0 | 0 |
+| db01 | loops | 4 | 1 | 0 | 0 | 0 |
+| s301 | loops | 4 | 1 | 0 | 0 | 0 |
+
+Les vérifications getent passwd et getent group
+confirment la présence des utilisateurs et des groupes.
+
+La tâche APT est exécutée sur les trois cibles.
+La tâche DNF est ignorée car toutes utilisent Ubuntu.
+
+La branche RedHat est conservée dans le playbook,
+mais son exécution réelle n'a pas été testée.
+
+### Questions de compréhension
+
+**Pourquoi utiliser when ?**
+
+When permet d'exécuter une tâche uniquement lorsqu'une
+condition est satisfaite, notamment pour adapter une
+configuration au système d'exploitation.
+
+**Que représente item ?**
+
+Item représente l'élément courant parcouru par loop.
+Il peut contenir une valeur simple ou un dictionnaire
+avec plusieurs attributs.
+
+### Livrables
+
+- playbooks/multiplatform.yml
+- playbooks/loops.yml
+- inventory/group_vars/all/users.yml
+- Capture E06_Validation_Conditions_Boucles.png.

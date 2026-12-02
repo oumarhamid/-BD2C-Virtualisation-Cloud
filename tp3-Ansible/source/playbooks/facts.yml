@@ -1,0 +1,13 @@
+---
+- name: Afficher les variables et les facts
+  hosts: all
+
+  tasks:
+    - name: Afficher le projet et la distribution
+      ansible.builtin.debug:
+        msg: "{{ project_name }} : {{ ansible_facts.distribution }}"
+
+    - name: Afficher la variable spécifique à web01
+      ansible.builtin.debug:
+        var: server_role
+      when: inventory_hostname == 'web01'

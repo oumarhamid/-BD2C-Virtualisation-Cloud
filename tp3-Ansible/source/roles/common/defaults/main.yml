@@ -1,0 +1,9 @@
+---
+common_packages:
+  - git
+  - curl
+  - vim
+
+common_project_dir: /opt/fsaccloud
+common_user: etudiant
+common_group: bd2c

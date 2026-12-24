@@ -1,0 +1,23 @@
+web01 | CHANGED | rc=0 >>
+===== PAGE WEB GENEREE =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>FSACCloud</title>
+</head>
+<body>
+    <h1>Bienvenue sur FSACCloud</h1>
+    <p>Serveur : web01</p>
+    <p>Distribution : Ubuntu</p>
+    <p>IP : 192.168.122.105</p>
+    <p>Memoire : 961 Mo</p>
+</body>
+</html>
+===== VIRTUAL HOST GENERE =====
+server {
+    listen 8080;
+    server_name fsaccloud.local;
+    root /var/www/fsaccloud;
+    index index.html;
+}

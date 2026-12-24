@@ -1,0 +1,24 @@
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Thu, 24 Dec 2026 20:00:16 GMT
+Content-Type: text/html
+Content-Length: 284
+Last-Modified: Thu, 24 Dec 2026 14:16:06 GMT
+Connection: keep-alive
+ETag: "6b2d2926-11c"
+Accept-Ranges: bytes
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>FSACCloud</title>
+</head>
+<body>
+    <h1>Bienvenue sur FSACCloud</h1>
+    <p>Serveur : web01</p>
+    <p>Distribution : Ubuntu</p>
+    <p>IP : 192.168.122.105</p>
+    <p>Memoire : 961 Mo</p>
+</body>
+</html>

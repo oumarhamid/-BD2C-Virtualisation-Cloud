@@ -1,0 +1,27 @@
+===== INVENTAIRE INI =====
+@all:
+  |--@ungrouped:
+  |--@fsaccloud:
+  |  |--@webservers:
+  |  |  |--web01
+  |  |--@dbservers:
+  |  |  |--db01
+  |  |--@objectstorage:
+  |  |  |--s301
+
+===== INVENTAIRE YAML =====
+@all:
+  |--@ungrouped:
+  |--@webservers:
+  |  |--web01
+  |--@dbservers:
+  |  |--db01
+  |--@objectstorage:
+  |  |--s301
+  |--@fsaccloud:
+  |  |--@webservers:
+  |  |  |--web01
+  |  |--@dbservers:
+  |  |  |--db01
+  |  |--@objectstorage:
+  |  |  |--s301

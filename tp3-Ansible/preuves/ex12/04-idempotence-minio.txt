@@ -1,0 +1,81 @@
+
+PLAY [Configuration commune FSACCloud] *****************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [s301]
+
+TASK [common : Installer les outils de base] ***********************************
+ok: [s301]
+
+TASK [common : Creer le repertoire du projet] **********************************
+ok: [s301]
+
+TASK [common : Creer le groupe BD2C] *******************************************
+ok: [s301]
+
+TASK [common : Creer et configurer l'utilisateur] ******************************
+ok: [s301]
+
+TASK [common : Creer le fichier info du projet] ********************************
+ok: [s301]
+
+PLAY [Deploiement des serveurs Web] ********************************************
+skipping: no hosts matched
+
+PLAY [Deploiement des serveurs de bases de donnees] ****************************
+skipping: no hosts matched
+
+PLAY [Deploiement des serveurs de stockage objet] ******************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [s301]
+
+TASK [minio : Verifier les sommes SHA256 des binaires locaux] ******************
+ok: [s301 -> localhost]
+
+TASK [minio : Verifier le secret MinIO] ****************************************
+ok: [s301]
+
+TASK [minio : Creer le groupe MinIO] *******************************************
+ok: [s301]
+
+TASK [minio : Creer l'utilisateur systeme MinIO] *******************************
+ok: [s301]
+
+TASK [minio : Creer le repertoire de stockage] *********************************
+ok: [s301]
+
+TASK [minio : Installer le binaire MinIO] **************************************
+ok: [s301]
+
+TASK [minio : Installer le client mc] ******************************************
+ok: [s301]
+
+TASK [minio : Generer le fichier des variables MinIO] **************************
+ok: [s301]
+
+TASK [minio : Installer le service systemd MinIO] ******************************
+ok: [s301]
+
+TASK [minio : Demarrer et activer MinIO] ***************************************
+ok: [s301]
+
+TASK [minio : Executer les handlers avant les tests] ***************************
+
+TASK [minio : Attendre la disponibilite de MinIO] ******************************
+ok: [s301]
+
+TASK [minio : Recuperer les buckets existants] *********************************
+ok: [s301]
+
+TASK [minio : Identifier les buckets existants] ********************************
+ok: [s301]
+
+TASK [minio : Creer les buckets manquants] *************************************
+skipping: [s301] => (item=None)
+skipping: [s301] => (item=None)
+skipping: [s301] => (item=None)
+skipping: [s301]
+
+PLAY RECAP *********************************************************************
+s301                       : ok=20   changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0

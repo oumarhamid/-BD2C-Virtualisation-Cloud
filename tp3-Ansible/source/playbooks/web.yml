@@ -1,0 +1,50 @@
+---
+- name: Déployer le serveur Web FSACCloud
+  hosts: webservers
+  become: true
+
+  tasks:
+    - name: Installer Nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Démarrer et activer Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+
+    - name: Créer le répertoire du site
+      ansible.builtin.file:
+        path: "{{ document_root }}"
+        state: directory
+        mode: '0755'
+
+    - name: Générer la page Web
+      ansible.builtin.template:
+        src: ../templates/index.html.j2
+        dest: "{{ document_root }}/index.html"
+        mode: '0644'
+
+    - name: Déployer le virtual host
+      ansible.builtin.template:
+        src: ../templates/nginx.conf.j2
+        dest: /etc/nginx/conf.d/fsaccloud.conf
+        mode: '0644'
+        backup: true
+      notify: Recharger Nginx
+
+  handlers:
+    - name: Valider Nginx
+      ansible.builtin.command: nginx -t
+      changed_when: false
+      listen: Recharger Nginx
+
+    - name: Recharger le service Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded
+      listen: Recharger Nginx

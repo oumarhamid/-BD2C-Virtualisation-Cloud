@@ -1,0 +1,134 @@
+---
+- name: Verifier les sommes SHA256 des binaires locaux
+  ansible.builtin.command:
+    cmd: sha256sum -c SHA256SUMS
+    chdir: "{{ role_path }}/files"
+  delegate_to: localhost
+  become: false
+  run_once: true
+  changed_when: false
+
+- name: Verifier le secret MinIO
+  ansible.builtin.assert:
+    that:
+      - vault_minio_root_password is defined
+      - vault_minio_root_password is string
+      - vault_minio_root_password | length >= 32
+      - vault_minio_root_password is match('^[A-Za-z0-9]+$')
+  no_log: true
+
+- name: Creer le groupe MinIO
+  ansible.builtin.group:
+    name: "{{ minio_group }}"
+    system: true
+    state: present
+
+- name: Creer l'utilisateur systeme MinIO
+  ansible.builtin.user:
+    name: "{{ minio_user }}"
+    group: "{{ minio_group }}"
+    system: true
+    create_home: false
+    shell: /usr/sbin/nologin
+    state: present
+
+- name: Creer le repertoire de stockage
+  ansible.builtin.file:
+    path: "{{ minio_data_dir }}"
+    state: directory
+    owner: "{{ minio_user }}"
+    group: "{{ minio_group }}"
+    mode: '0750'
+
+- name: Installer le binaire MinIO
+  ansible.builtin.copy:
+    src: minio
+    dest: "{{ minio_binary }}"
+    owner: root
+    group: root
+    mode: '0755'
+  notify: Redemarrer MinIO
+
+- name: Installer le client mc
+  ansible.builtin.copy:
+    src: mc
+    dest: "{{ minio_mc_binary }}"
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Generer le fichier des variables MinIO
+  ansible.builtin.template:
+    src: minio.env.j2
+    dest: "{{ minio_env_file }}"
+    owner: root
+    group: root
+    mode: '0600'
+  no_log: true
+  notify: Redemarrer MinIO
+
+- name: Installer le service systemd MinIO
+  ansible.builtin.template:
+    src: minio.service.j2
+    dest: /etc/systemd/system/minio.service
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Redemarrer MinIO
+
+- name: Demarrer et activer MinIO
+  ansible.builtin.systemd:
+    name: "{{ minio_service }}"
+    daemon_reload: true
+    state: started
+    enabled: true
+
+- name: Executer les handlers avant les tests
+  ansible.builtin.meta: flush_handlers
+
+- name: Attendre la disponibilite de MinIO
+  ansible.builtin.uri:
+    url: "http://127.0.0.1:{{ minio_api_port }}/minio/health/ready"
+    status_code: 200
+  register: minio_health
+  until: minio_health.status | default(0) == 200
+  retries: 30
+  delay: 3
+
+- name: Recuperer les buckets existants
+  ansible.builtin.command:
+    argv:
+      - "{{ minio_mc_binary }}"
+      - --json
+      - ls
+      - fsaccloud
+  environment:
+    MC_HOST_fsaccloud: "http://{{ minio_root_user }}:{{ vault_minio_root_password }}@127.0.0.1:{{ minio_api_port }}"
+  register: minio_bucket_list
+  changed_when: false
+  no_log: true
+
+- name: Identifier les buckets existants
+  ansible.builtin.set_fact:
+    minio_existing_buckets: >-
+      {{
+        minio_bucket_list.stdout_lines
+        | reject('equalto', '')
+        | map('from_json')
+        | map(attribute='key')
+        | map('regex_replace', '/$', '')
+        | list
+      }}
+
+- name: Creer les buckets manquants
+  ansible.builtin.command:
+    argv:
+      - "{{ minio_mc_binary }}"
+      - mb
+      - --ignore-existing
+      - "fsaccloud/{{ item }}"
+  environment:
+    MC_HOST_fsaccloud: "http://{{ minio_root_user }}:{{ vault_minio_root_password }}@127.0.0.1:{{ minio_api_port }}"
+  loop: "{{ minio_buckets }}"
+  when: item not in minio_existing_buckets
+  no_log: true

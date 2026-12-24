@@ -1,0 +1,55 @@
+
+PLAY [Configuration commune FSACCloud] *****************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [web01]
+
+TASK [common : Installer les outils de base] ***********************************
+ok: [web01]
+
+TASK [common : Creer le repertoire du projet] **********************************
+ok: [web01]
+
+TASK [common : Creer le groupe BD2C] *******************************************
+ok: [web01]
+
+TASK [common : Creer et configurer l'utilisateur] ******************************
+ok: [web01]
+
+TASK [common : Creer le fichier info du projet] ********************************
+ok: [web01]
+
+PLAY [Deploiement des serveurs Web] ********************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [web01]
+
+TASK [nginx : Installer Nginx] *************************************************
+ok: [web01]
+
+TASK [nginx : Demarrer et activer Nginx] ***************************************
+ok: [web01]
+
+TASK [nginx : Creer le repertoire du site] *************************************
+ok: [web01]
+
+TASK [nginx : Generer la page Web] *********************************************
+ok: [web01]
+
+TASK [nginx : Deployer le virtual host] ****************************************
+changed: [web01]
+
+RUNNING HANDLER [nginx : Valider Nginx] ****************************************
+ok: [web01]
+
+RUNNING HANDLER [nginx : Recharger le service Nginx] ***************************
+changed: [web01]
+
+PLAY [Deploiement des serveurs de bases de donnees] ****************************
+skipping: no hosts matched
+
+PLAY [Deploiement des serveurs de stockage objet] ******************************
+skipping: no hosts matched
+
+PLAY RECAP *********************************************************************
+web01                      : ok=14   changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0

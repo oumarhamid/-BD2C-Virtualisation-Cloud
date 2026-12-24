@@ -1,0 +1,21 @@
+---
+minio_user: minio
+minio_group: minio
+
+minio_root_user: fsacadmin
+
+minio_data_dir: /srv/minio/data
+minio_env_file: /etc/minio.env
+
+minio_binary: /usr/local/bin/minio
+minio_mc_binary: /usr/local/bin/mc
+
+minio_api_port: 9000
+minio_console_port: 9001
+
+minio_service: minio
+
+minio_buckets:
+  - raw
+  - processed
+  - warehouse

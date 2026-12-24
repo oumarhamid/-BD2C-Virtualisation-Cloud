@@ -1,0 +1,12 @@
+---
+postgresql_packages:
+  - postgresql-server
+  - python3-psycopg2
+  - acl
+
+postgresql_service: postgresql
+postgresql_data_dir: /var/lib/pgsql/data
+
+postgresql_db_name: fsaccloud
+postgresql_app_user: fsacapp
+postgresql_app_schema: app

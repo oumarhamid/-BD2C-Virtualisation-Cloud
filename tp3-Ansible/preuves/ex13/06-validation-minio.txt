@@ -1,0 +1,43 @@
+
+PLAY [Validation de la configuration commune] **********************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [s301]
+
+TASK [Verifier le fichier du projet] *******************************************
+ok: [s301]
+
+TASK [Valider la configuration commune] ****************************************
+ok: [s301] => {
+    "changed": false,
+    "msg": "Configuration commune validee"
+}
+
+PLAY [Validation du serveur Web] ***********************************************
+skipping: no hosts matched
+
+PLAY [Validation de PostgreSQL] ************************************************
+skipping: no hosts matched
+
+PLAY [Validation du stockage objet] ********************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [s301]
+
+TASK [Verifier la disponibilite MinIO] *****************************************
+ok: [s301]
+
+TASK [Recuperer les buckets] ***************************************************
+ok: [s301]
+
+TASK [Identifier les buckets] **************************************************
+ok: [s301]
+
+TASK [Valider les buckets FSACCloud] *******************************************
+ok: [s301] => {
+    "changed": false,
+    "msg": "Stockage objet valide"
+}
+
+PLAY RECAP *********************************************************************
+s301                       : ok=8    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0

@@ -1,0 +1,110 @@
+---
+- name: Validation de la configuration commune
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Verifier le fichier du projet
+      ansible.builtin.stat:
+        path: /opt/fsaccloud/info.txt
+      register: project_file
+
+    - name: Valider la configuration commune
+      ansible.builtin.assert:
+        that:
+          - project_file.stat.exists
+          - project_file.stat.isreg
+        success_msg: Configuration commune validee
+
+- name: Validation du serveur Web
+  hosts: webservers
+
+  tasks:
+    - name: Tester le site FSACCloud
+      ansible.builtin.uri:
+        url: http://127.0.0.1:8080
+        headers:
+          Host: fsaccloud.local
+        status_code: 200
+        return_content: true
+      register: web_test
+
+    - name: Verifier le contenu HTML
+      ansible.builtin.assert:
+        that:
+          - "'FSACCloud' in web_test.content"
+          - inventory_hostname in web_test.content
+        success_msg: Serveur Web valide
+
+- name: Validation de PostgreSQL
+  hosts: dbservers
+  become: true
+
+  tasks:
+    - name: Verifier la disponibilite PostgreSQL
+      ansible.builtin.command: pg_isready
+      changed_when: false
+
+    - name: Verifier le compte applicatif
+      become_user: postgres
+      community.postgresql.postgresql_query:
+        login_db: fsaccloud
+        query: >
+          SELECT rolcanlogin, rolsuper,
+                 rolcreatedb, rolcreaterole
+          FROM pg_roles
+          WHERE rolname = 'fsacapp'
+      register: database_test
+
+    - name: Valider les privileges applicatifs
+      ansible.builtin.assert:
+        that:
+          - database_test.query_result | length == 1
+          - database_test.query_result[0].rolcanlogin
+          - not database_test.query_result[0].rolsuper
+          - not database_test.query_result[0].rolcreatedb
+          - not database_test.query_result[0].rolcreaterole
+        success_msg: PostgreSQL valide
+
+- name: Validation du stockage objet
+  hosts: objectstorage
+  become: true
+
+  tasks:
+    - name: Verifier la disponibilite MinIO
+      ansible.builtin.uri:
+        url: http://127.0.0.1:9000/minio/health/ready
+        status_code: 200
+
+    - name: Recuperer les buckets
+      ansible.builtin.command:
+        argv:
+          - /usr/local/bin/mc
+          - --json
+          - ls
+          - fsaccloud
+      environment:
+        MC_HOST_fsaccloud: "http://fsacadmin:{{ vault_minio_root_password }}@127.0.0.1:9000"
+      register: storage_test
+      changed_when: false
+      no_log: true
+
+    - name: Identifier les buckets
+      ansible.builtin.set_fact:
+        storage_buckets: >-
+          {{
+            storage_test.stdout_lines
+            | reject('equalto', '')
+            | map('from_json')
+            | map(attribute='key')
+            | map('regex_replace', '/$', '')
+            | list
+          }}
+
+    - name: Valider les buckets FSACCloud
+      ansible.builtin.assert:
+        that:
+          - "'raw' in storage_buckets"
+          - "'processed' in storage_buckets"
+          - "'warehouse' in storage_buckets"
+        success_msg: Stockage objet valide

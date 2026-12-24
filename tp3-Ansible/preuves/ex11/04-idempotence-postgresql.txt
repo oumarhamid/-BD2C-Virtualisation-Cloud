@@ -1,0 +1,55 @@
+
+PLAY [Configuration commune FSACCloud] *****************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [db01]
+
+TASK [common : Installer les outils de base] ***********************************
+ok: [db01]
+
+TASK [common : Creer le repertoire du projet] **********************************
+ok: [db01]
+
+TASK [common : Creer le groupe BD2C] *******************************************
+ok: [db01]
+
+TASK [common : Creer et configurer l'utilisateur] ******************************
+ok: [db01]
+
+TASK [common : Creer le fichier info du projet] ********************************
+ok: [db01]
+
+PLAY [Deploiement des serveurs Web] ********************************************
+skipping: no hosts matched
+
+PLAY [Deploiement des serveurs de bases de donnees] ****************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [db01]
+
+TASK [postgresql : Installer PostgreSQL et ses dependances] ********************
+ok: [db01]
+
+TASK [postgresql : Initialiser PostgreSQL] *************************************
+ok: [db01]
+
+TASK [postgresql : Demarrer et activer PostgreSQL] *****************************
+ok: [db01]
+
+TASK [postgresql : Creer la base FSACCloud] ************************************
+ok: [db01]
+
+TASK [postgresql : Creer le compte applicatif] *********************************
+ok: [db01]
+
+TASK [postgresql : Autoriser la connexion a la base applicative] ***************
+ok: [db01]
+
+TASK [postgresql : Creer le schema applicatif] *********************************
+ok: [db01]
+
+PLAY [Deploiement des serveurs de stockage objet] ******************************
+skipping: no hosts matched
+
+PLAY RECAP *********************************************************************
+db01                       : ok=14   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0

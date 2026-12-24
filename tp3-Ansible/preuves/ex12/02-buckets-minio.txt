@@ -1,0 +1,19 @@
+s301 | CHANGED => {
+    "changed": true,
+    "rc": 0,
+    "stderr": "Shared connection to 192.168.122.123 closed.\r\n",
+    "stderr_lines": [
+        "Shared connection to 192.168.122.123 closed."
+    ],
+    "stdout": "===== BUCKETS FSACCLOUD =====\r\n\u001b]11;?\u001b\\\u001b[6n\u001b[m\u001b[32m[2026-12-24 17:49:20 UTC]\u001b[0m\u001b[33m     0B\u001b[0m\u001b[36;1m processed/\u001b[0;22m\u001b[m\r\n\u001b[m\u001b[32m[2026-12-24 17:49:18 UTC]\u001b[0m\u001b[33m     0B\u001b[0m\u001b[36;1m raw/\u001b[0;22m\u001b[m\r\n\u001b[m\u001b[32m[2026-12-24 17:49:23 UTC]\u001b[0m\u001b[33m     0B\u001b[0m\u001b[36;1m warehouse/\u001b[0;22m\u001b[m\r\n===== VERIFICATION DES BUCKETS =====\r\nBucket raw : OK\r\nBucket processed : OK\r\nBucket warehouse : OK\r\n",
+    "stdout_lines": [
+        "===== BUCKETS FSACCLOUD =====",
+        "\u001b]11;?\u001b\\\u001b[6n\u001b[m\u001b[32m[2026-12-24 17:49:20 UTC]\u001b[0m\u001b[33m     0B\u001b[0m\u001b[36;1m processed/\u001b[0;22m\u001b[m",
+        "\u001b[m\u001b[32m[2026-12-24 17:49:18 UTC]\u001b[0m\u001b[33m     0B\u001b[0m\u001b[36;1m raw/\u001b[0;22m\u001b[m",
+        "\u001b[m\u001b[32m[2026-12-24 17:49:23 UTC]\u001b[0m\u001b[33m     0B\u001b[0m\u001b[36;1m warehouse/\u001b[0;22m\u001b[m",
+        "===== VERIFICATION DES BUCKETS =====",
+        "Bucket raw : OK",
+        "Bucket processed : OK",
+        "Bucket warehouse : OK"
+    ]
+}

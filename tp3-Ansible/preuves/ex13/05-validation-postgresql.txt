@@ -1,0 +1,40 @@
+
+PLAY [Validation de la configuration commune] **********************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [db01]
+
+TASK [Verifier le fichier du projet] *******************************************
+ok: [db01]
+
+TASK [Valider la configuration commune] ****************************************
+ok: [db01] => {
+    "changed": false,
+    "msg": "Configuration commune validee"
+}
+
+PLAY [Validation du serveur Web] ***********************************************
+skipping: no hosts matched
+
+PLAY [Validation de PostgreSQL] ************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [db01]
+
+TASK [Verifier la disponibilite PostgreSQL] ************************************
+ok: [db01]
+
+TASK [Verifier le compte applicatif] *******************************************
+ok: [db01]
+
+TASK [Valider les privileges applicatifs] **************************************
+ok: [db01] => {
+    "changed": false,
+    "msg": "PostgreSQL valide"
+}
+
+PLAY [Validation du stockage objet] ********************************************
+skipping: no hosts matched
+
+PLAY RECAP *********************************************************************
+db01                       : ok=7    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0

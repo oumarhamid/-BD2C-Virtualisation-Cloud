@@ -1,0 +1,31 @@
+---
+- name: Installer les outils de base
+  ansible.builtin.package:
+    name: "{{ common_packages }}"
+    state: present
+
+- name: Creer le repertoire du projet
+  ansible.builtin.file:
+    path: "{{ common_project_dir }}"
+    state: directory
+    mode: '0755'
+
+- name: Creer le groupe BD2C
+  ansible.builtin.group:
+    name: "{{ common_group }}"
+    state: present
+
+- name: Creer et configurer l'utilisateur
+  ansible.builtin.user:
+    name: "{{ common_user }}"
+    state: present
+    create_home: true
+    shell: /bin/bash
+    groups: "{{ common_group }}"
+    append: true
+
+- name: Creer le fichier info du projet
+  ansible.builtin.copy:
+    content: "FSACCloud\n"
+    dest: "{{ common_project_dir }}/info.txt"
+    mode: '0644'

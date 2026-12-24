@@ -1,0 +1,36 @@
+s301 | CHANGED => {
+    "changed": true,
+    "rc": 0,
+    "stderr": "Shared connection to 192.168.122.123 closed.\r\n",
+    "stderr_lines": [
+        "Shared connection to 192.168.122.123 closed."
+    ],
+    "stdout": "===== CREATION DU FICHIER TEST =====\r\nFSACCloud - Test stockage objet\r\n===== UPLOAD VERS MINIO =====\r\n\u001b]11;?\u001b\\\u001b[6n\u001b[m\u001b[32;1m\r 0 B / ? \u001b[0;22m\u001b[0m\u001b[m\u001b[32;1m\r/tmp/tmp.xRFXU12Rze/original.txt: 32 B / 32 B  720 B/s 0s\u001b[0;22m\u001b[0m===== VERIFICATION OBJET =====\r\n\u001b]11;?\u001b\\\u001b[6n\u001b[m\u001b[1;36mName      : bd2c-test-fb7f24c8-947d-40db-b610-fa3c1089f8e6.txt\u001b[22;0m\r\nDate      : 2026-12-24 20:18:53 UTC \r\nSize      : 32 B   \r\nETag      : f503d3df2571f0cade8e93d76328c1b1 \r\nType      : file \r\nMetadata  :\r\n  Content-Type: text/plain \r\n\u001b[m\r\n===== TELECHARGEMENT =====\r\n\u001b]11;?\u001b\\\u001b[6n\u001b[m\u001b[32;1m\r 0 B / ? \u001b[0;22m\u001b[0m\u001b[m\u001b[32;1m\rhttp://127.0.0.1:9000/raw/bd2c-test-fb7f24c8-947d-40db-b610-fa3c1089f8e6.txt: 32 B / 32 B  4.16 KiB/s 0s\u001b[0;22m\u001b[0m===== EMPREINTES SHA256 =====\r\n8ebd19bbaafcdbd168fd2d8a49fd0f8bffa20f1664e809a734d5eef367a75219  /tmp/tmp.xRFXU12Rze/original.txt\r\n8ebd19bbaafcdbd168fd2d8a49fd0f8bffa20f1664e809a734d5eef367a75219  /tmp/tmp.xRFXU12Rze/download.txt\r\n===== VERIFICATION INTEGRITE =====\r\nINTEGRITE : OK\r\n===== NETTOYAGE OBJET TEST =====\r\n\u001b]11;?\u001b\\\u001b[6n\u001b[mRemoved \u001b[32;1m`fsaccloud/raw/bd2c-test-fb7f24c8-947d-40db-b610-fa3c1089f8e6.txt`\u001b[0;22m.\u001b[m\r\nTEST STOCKAGE S3 : REUSSI\r\n",
+    "stdout_lines": [
+        "===== CREATION DU FICHIER TEST =====",
+        "FSACCloud - Test stockage objet",
+        "===== UPLOAD VERS MINIO =====",
+        "\u001b]11;?\u001b\\\u001b[6n\u001b[m\u001b[32;1m",
+        " 0 B / ? \u001b[0;22m\u001b[0m\u001b[m\u001b[32;1m",
+        "/tmp/tmp.xRFXU12Rze/original.txt: 32 B / 32 B  720 B/s 0s\u001b[0;22m\u001b[0m===== VERIFICATION OBJET =====",
+        "\u001b]11;?\u001b\\\u001b[6n\u001b[m\u001b[1;36mName      : bd2c-test-fb7f24c8-947d-40db-b610-fa3c1089f8e6.txt\u001b[22;0m",
+        "Date      : 2026-12-24 20:18:53 UTC ",
+        "Size      : 32 B   ",
+        "ETag      : f503d3df2571f0cade8e93d76328c1b1 ",
+        "Type      : file ",
+        "Metadata  :",
+        "  Content-Type: text/plain ",
+        "\u001b[m",
+        "===== TELECHARGEMENT =====",
+        "\u001b]11;?\u001b\\\u001b[6n\u001b[m\u001b[32;1m",
+        " 0 B / ? \u001b[0;22m\u001b[0m\u001b[m\u001b[32;1m",
+        "http://127.0.0.1:9000/raw/bd2c-test-fb7f24c8-947d-40db-b610-fa3c1089f8e6.txt: 32 B / 32 B  4.16 KiB/s 0s\u001b[0;22m\u001b[0m===== EMPREINTES SHA256 =====",
+        "8ebd19bbaafcdbd168fd2d8a49fd0f8bffa20f1664e809a734d5eef367a75219  /tmp/tmp.xRFXU12Rze/original.txt",
+        "8ebd19bbaafcdbd168fd2d8a49fd0f8bffa20f1664e809a734d5eef367a75219  /tmp/tmp.xRFXU12Rze/download.txt",
+        "===== VERIFICATION INTEGRITE =====",
+        "INTEGRITE : OK",
+        "===== NETTOYAGE OBJET TEST =====",
+        "\u001b]11;?\u001b\\\u001b[6n\u001b[mRemoved \u001b[32;1m`fsaccloud/raw/bd2c-test-fb7f24c8-947d-40db-b610-fa3c1089f8e6.txt`\u001b[0;22m.\u001b[m",
+        "TEST STOCKAGE S3 : REUSSI"
+    ]
+}

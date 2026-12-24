@@ -1,0 +1,30 @@
+===== TEMPLATE PAGE WEB =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ project_name }}</title>
+</head>
+<body>
+    <h1>Bienvenue sur {{ project_name }}</h1>
+    <p>Serveur : {{ inventory_hostname }}</p>
+    <p>Distribution : {{ ansible_facts['distribution'] }}</p>
+    <p>IP : {{ ansible_facts['default_ipv4']['address'] }}</p>
+    <p>Memoire : {{ ansible_facts['memtotal_mb'] }} Mo</p>
+</body>
+</html>
+
+===== TEMPLATE VIRTUAL HOST =====
+server {
+    listen {{ web_port }};
+    server_name {{ server_name }};
+    root {{ document_root }};
+    index index.html;
+}
+
+===== VARIABLES WEBSERVERS =====
+---
+project_name: FSACCloud
+web_port: 8080
+server_name: fsaccloud.local
+document_root: /var/www/fsaccloud

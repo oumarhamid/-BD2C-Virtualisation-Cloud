@@ -1,0 +1,15 @@
+db01 | CHANGED | rc=0 >>
+===== SERVICE POSTGRESQL =====
+active
+enabled
+===== VERSION POSTGRESQL =====
+psql (PostgreSQL) 13.23
+===== DISPONIBILITE POSTGRESQL =====
+/var/run/postgresql:5432 - accepting connections
+===== PORT ECOUTE =====
+LISTEN 0      244        127.0.0.1:5432      0.0.0.0:*    users:(("postgres",pid=911,fd=7))
+LISTEN 0      244            [::1]:5432         [::]:*    users:(("postgres",pid=911,fd=6))
+===== REPERTOIRE DE DONNEES =====
+drwx------. 20 postgres postgres 4096 Dec 24 20:07 /var/lib/pgsql/data
+===== VERSION DU CLUSTER =====
+13

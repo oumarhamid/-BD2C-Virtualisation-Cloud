@@ -1,0 +1,5 @@
+---
+project_name: FSACCloud
+web_port: 8080
+server_name: fsaccloud.local
+document_root: /var/www/fsaccloud

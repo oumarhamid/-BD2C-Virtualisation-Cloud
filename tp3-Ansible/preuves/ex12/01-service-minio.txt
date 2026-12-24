@@ -1,0 +1,32 @@
+s301 | CHANGED | rc=0 >>
+===== SERVICE MINIO =====
+active
+enabled
+===== VERSION MINIO =====
+minio version DEVELOPMENT.GOGET (commit-id=DEVELOPMENT.GOGET)
+Runtime: go1.24.8 linux/amd64
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Copyright: 2015-0000 MinIO, Inc.
+===== VERSION CLIENT MC =====
+mc version DEVELOPMENT.GOGET (commit-id=DEVELOPMENT.GOGET)
+Runtime: go1.26.12 linux/amd64
+Copyright (c) 2015-0000 MinIO, Inc.
+License GNU AGPLv3 <https://www.gnu.org/licenses/agpl-3.0.html>
+===== PORTS ECOUTE =====
+LISTEN 0      4096       127.0.0.1:9000      0.0.0.0:*    users:(("minio",pid=689,fd=7))
+LISTEN 0      4096           [::1]:9000         [::]:*    users:(("minio",pid=689,fd=9))
+LISTEN 0      4096               *:9001            *:*    users:(("minio",pid=689,fd=16))
+LISTEN 0      4096               *:9000            *:*    users:(("minio",pid=689,fd=8))
+===== REPERTOIRE DE DONNEES =====
+drwxr-x--- 6 minio minio 4096 Dec 24 17:49 /srv/minio/data
+===== PROTECTION CONFIGURATION =====
+600 root:root /etc/minio.env
+===== ESPACE DE STOCKAGE =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda1        19G  2.1G   17G  12% /
+===== API HEALTH LIVE =====
+HTTP 200
+===== API HEALTH READY =====
+HTTP 200
+===== CONSOLE WEB =====
+HTTP 200

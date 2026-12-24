@@ -1,0 +1,10 @@
+web01 | CHANGED | rc=0 >>
+===== SERVICE NGINX =====
+active
+enabled
+===== VERSION =====
+===== VALIDATION CONFIGURATION =====
+===== PORT ECOUTE =====
+LISTEN 0      511          0.0.0.0:8080      0.0.0.0:*    users:(("nginx",pid=2471,fd=9),("nginx",pid=764,fd=9))nginx version: nginx/1.24.0 (Ubuntu)
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful

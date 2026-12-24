@@ -1,0 +1,35 @@
+db01 | CHANGED | rc=0 >>
+===== BASE DE DONNEES FSACCLOUD =====
+  datname  |  owner
+-----------+----------
+ fsaccloud | postgres
+(1 row)
+
+===== ROLE APPLICATIF =====
+ rolname | rolcanlogin | rolsuper | rolcreatedb | rolcreaterole
+---------+-------------+----------+-------------+---------------
+ fsacapp | t           | f        | f           | f
+(1 row)
+
+===== SCHEMA APPLICATIF =====
+ schema_name | schema_owner
+-------------+--------------
+ app         | fsacapp
+(1 row)
+
+===== PRIVILEGE DE CONNEXION =====
+ can_connect
+-------------
+ t
+(1 row)
+
+===== CONFIGURATION RESEAU =====
+ listen_addresses
+------------------
+ localhost
+(1 row)
+
+ port
+------
+ 5432
+(1 row)
